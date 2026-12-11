@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#130d22" />
+  <meta name="description" content="لويس — رسالة خاصة لأسيل، مليانة حب وذكريات ❤️" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <title>حكايتنا | لويس × أسيل ♡</title>
+  <style>
+    :root {
+      --wine: #4b1834;
+      --wine-deep: #260f20;
+      --rose: #e9a9bd;
+      --rose-light: #f8dce5;
+      --cream: #fff8f1;
+      --gold: #e5c28a;
+      --ink: #512c3e;
+      --muted: #9a7181;
+      --shadow: 0 24px 70px rgba(10, 2, 9, .35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 15%, rgba(185, 91, 126, .25), transparent 35%),
+        radial-gradient(ellipse at 88% 80%, rgba(224, 170, 142, .13), transparent 34%),
+        linear-gradient(145deg, #170b17 0%, #321326 48%, #1b0b1b 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(238, 191, 205, .1);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before { top: -220px; right: -180px; box-shadow: 0 0 0 28px rgba(238,191,205,.025), 0 0 0 58px rgba(238,191,205,.02); }
+    body::after { bottom: -250px; left: -190px; box-shadow: 0 0 0 28px rgba(238,191,205,.025), 0 0 0 58px rgba(238,191,205,.02); }
+
+    .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .ambient-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 202, 220, .27);
+      font-size: var(--size, 17px);
+      animation: drift var(--duration, 12s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 0 8px rgba(255, 160, 193, .15));
+    }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.7); opacity: 0; }
+      12% { opacity: .8; }
+      85% { opacity: .55; }
+      100% { transform: translate3d(var(--sway, 30px), -115svh, 0) rotate(28deg) scale(1.2); opacity: 0; }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, 880px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: max(35px, env(safe-area-inset-top)) 0 max(38px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 28px;
+      color: #f5d6df;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: .86;
+    }
+    .topline::before, .topline::after { content: ""; width: 35px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .topline::after { transform: scaleX(-1); }
+
+    .intro { text-align: center; margin-bottom: 29px; animation: rise .9s ease both; }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 2px; margin: 0 0 8px; }
+    h1 {
+      margin: 0;
+      color: #fff0f3;
+      font-size: clamp(34px, 8vw, 58px);
+      font-weight: 700;
+      line-height: 1.22;
+      text-shadow: 0 5px 30px rgba(243, 160, 190, .2);
+    }
+    h1 span { color: #f1b5c8; }
+    .subtitle { margin: 12px 0 0; color: #d9b7c5; font-size: clamp(13px, 3.5vw, 16px); line-height: 1.9; }
+
+    .stage { width: min(100%, 590px); perspective: 1200px; }
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(235px, 59vw, 350px);
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 24px 35px rgba(0,0,0,.34));
+      transition: height .75s cubic-bezier(.2,.8,.2,1);
+    }
+    .envelope {
+      position: relative;
+      width: min(100%, 530px);
+      height: 71%;
+      cursor: pointer;
+      outline: none;
+      transform-style: preserve-3d;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    .envelope:focus-visible { outline: 2px solid var(--gold); outline-offset: 9px; border-radius: 8px; }
+    .env-back {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, #f6dce4, #d88da9);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .env-back::after {
+      content: ""; position: absolute; inset: 12px;
+      border: 1px solid rgba(117, 46, 78, .21); border-radius: 5px;
+    }
+    .letter-preview {
+      position: absolute;
+      left: 7%; right: 7%; bottom: 5%; height: 88%;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 22px 15px 10px;
+      color: var(--wine);
+      text-align: center;
+      background: linear-gradient(160deg, #fffdf8, #fff0f2);
+      border-radius: 7px 7px 3px 3px;
+      box-shadow: 0 2px 15px rgba(72, 22, 48, .14);
+      transition: transform .85s cubic-bezier(.2,.8,.2,1), opacity .5s ease;
+      z-index: 1;
+    }
+    .preview-heart { color: #c66c8b; font-size: 29px; line-height: 1; }
+    .preview-to { margin: 8px 0 3px; font-size: 13px; color: #a65c78; }
+    .preview-name { font-family: Georgia, serif; font-size: clamp(29px, 7vw, 43px); color: #7b3454; font-weight: 700; }
+    .preview-line { width: 55px; height: 1px; margin: 12px 0; background: var(--gold); }
+    .preview-copy { font-size: 12px; color: #9b6b7d; line-height: 1.9; }
+    .env-front {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, #efb9ca, #d98ca8);
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 10px 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(25deg, rgba(255,255,255,.12), transparent 48%); }
+    .env-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 59%;
+      background: linear-gradient(155deg, #f9dce5, #e9aabd);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform .85s cubic-bezier(.2,.8,.2,1), z-index .1s .4s;
+      z-index: 4;
+      backface-visibility: hidden;
+    }
+    .seal {
+      position: absolute; z-index: 5; left: 50%; top: 53%; transform: translate(-50%,-50%);
+      width: 53px; height: 53px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: #fff3f5; font-size: 23px;
+      background: radial-gradient(circle at 35% 28%, #d98da8, #a94770 75%);
+      border: 2px solid rgba(255, 235, 240, .8);
+      box-shadow: 0 5px 15px rgba(98, 30, 59, .25), inset 0 1px 4px rgba(255,255,255,.35);
+      z-index: 6;
+      transition: opacity .25s, transform .45s;
+      pointer-events: none;
+    }
+    .tap-hint {
+      position: absolute; z-index: 7; bottom: -43px; left: 50%; transform: translateX(-50%);
+      color: #eacbd5; white-space: nowrap; font-size: 13px; letter-spacing: .2px;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: .55; transform: translateX(-50%) scale(.97); } }
+
+    .opened .envelope-wrap { height: clamp(300px, 67vw, 440px); }
+    .opened .letter-preview { transform: translateY(-65%); }
+    .opened .env-flap { transform: rotateX(180deg); z-index: 0; }
+    .opened .seal { opacity: 0; transform: translate(-50%,-40%) scale(.5); }
+    .opened .tap-hint { opacity: 0; }
+
+    .letter-card {
+      width: min(100%, 680px);
+      margin: 0 auto;
+      position: relative;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 100% 0, rgba(237, 196, 203, .21), transparent 32%),
+        linear-gradient(145deg, #fffdf8, #fff5f1);
+      border: 1px solid rgba(232, 199, 169, .8);
+      border-radius: 17px;
+      padding: clamp(24px, 6vw, 48px);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(24px) scale(.985);
+      max-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity .7s ease, transform .7s ease, max-height 1s ease, margin .7s ease;
+      margin-top: 0;
+    }
+    .opened .letter-card {
+      opacity: 1; transform: translateY(0) scale(1); max-height: 1800px;
+      margin-top: 22px; pointer-events: auto;
+    }
+    .card-corner { position: absolute; width: 48px; height: 48px; opacity: .55; }
+    .card-corner.top { top: 12px; right: 12px; border-top: 1px solid #d7ae8b; border-right: 1px solid #d7ae8b; border-radius: 0 7px 0 0; }
+    .card-corner.bottom { bottom: 12px; left: 12px; border-bottom: 1px solid #d7ae8b; border-left: 1px solid #d7ae8b; border-radius: 0 0 0 7px; }
+    .letter-kicker { color: #b4778d; text-align: center; font-size: 11px; letter-spacing: 2.5px; margin: 0 0 9px; }
+    .letter-title { text-align: center; margin: 0; color: #71344e; font-family: Georgia, "Times New Roman", serif; font-size: clamp(27px, 6vw, 39px); }
+    .letter-title span { color: #bd6f8c; }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px 0 22px; color: #c48b9e; }
+    .divider::before, .divider::after { content: ""; height: 1px; width: 62px; background: linear-gradient(90deg, transparent, #d9b18c); }
+    .divider::after { transform: scaleX(-1); }
+    .message {
+      margin: 0;
+      color: #624252;
+      font-size: clamp(15px, 3.7vw, 17px);
+      line-height: 2.25;
+      white-space: pre-line;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .message::first-letter { color: #a94e72; }
+    .four-months {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 27px auto 0; padding: 13px 18px; width: fit-content; max-width: 100%;
+      border: 1px solid #efd8d9; border-radius: 999px; background: rgba(248, 226, 229, .45);
+      color: #9c5672; font-size: 13px; text-align: center;
+    }
+    .signature { text-align: center; margin: 27px 0 0; color: #a75b79; font-family: Georgia, serif; font-size: 21px; }
+    .signature small { display: block; margin-top: 7px; color: #ad8795; font-family: "Segoe UI", Tahoma, sans-serif; font-size: 11px; }
+
+    .footer { margin-top: 25px; color: rgba(246, 218, 228, .56); font-size: 11px; letter-spacing: .6px; text-align: center; }
+    .replay {
+      display: none; margin: 18px auto 0; border: 1px solid rgba(239, 201, 215, .38);
+      border-radius: 999px; padding: 10px 17px; background: rgba(255,255,255,.06); color: #f8dce5;
+      font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .opened .replay { display: inline-flex; align-items: center; gap: 8px; }
+    .replay:active { transform: scale(.96); background: rgba(255,255,255,.13); }
+
+    .next-letter {
+      display: none; width: min(100%, 680px); margin: 22px auto 0;
+      border: 1px solid rgba(239, 201, 215, .55); border-radius: 16px;
+      padding: 17px 20px; color: #fff1f5; background: linear-gradient(135deg, rgba(183,91,126,.24), rgba(255,255,255,.06));
+      font: inherit; font-size: 14px; cursor: pointer; box-shadow: 0 12px 35px rgba(0,0,0,.15);
+      transition: transform .2s, background .2s;
+    }
+    .next-letter:active { transform: scale(.98); }
+    .next-letter.show { display: block; animation: rise .7s ease both; }
+    .second-stage { display: none; width: min(100%, 680px); margin: 24px auto 0; }
+    .second-stage.show { display: block; animation: rise .8s ease both; }
+    .second-card {
+      position: relative; padding: clamp(24px, 6vw, 48px); border-radius: 17px;
+      color: var(--ink); background: linear-gradient(145deg,#fffdf8,#fff2f5);
+      border: 1px solid rgba(232,199,169,.8); box-shadow: var(--shadow);
+    }
+
+    .touch-heart {
+      position: fixed; z-index: 20; pointer-events: none; color: #f5a9c2;
+      text-shadow: 0 2px 12px rgba(255, 136, 180, .35);
+      animation: pop-heart .9s ease-out forwards;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes pop-heart {
+      0% { opacity: 0; transform: translate(-50%,-35%) scale(.3) rotate(-15deg); }
+      20% { opacity: 1; transform: translate(-50%,-50%) scale(1.15) rotate(8deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 75px)) scale(.7) rotate(var(--rot)); }
+    }
+    .spark {
+      position: fixed; z-index: 19; pointer-events: none; width: 5px; height: 5px; border-radius: 50%;
+      background: #ffe2a9; box-shadow: 0 0 11px 3px rgba(255, 220, 165, .5);
+      animation: sparkle .65s ease-out forwards;
+    }
+    @keyframes sparkle { from { opacity: 1; transform: translate(0,0) scale(1); } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(0); } }
+    .confetti-heart { position: fixed; top: -25px; z-index: 30; pointer-events: none; animation: fall 3.2s ease-in forwards; }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110svh, 0) rotate(540deg); opacity: 0; } }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) {
+      .page { width: min(100% - 24px, 880px); }
+      .topline { margin-bottom: 22px; }
+      .intro { margin-bottom: 22px; }
+      .envelope-wrap { height: 235px; }
+      .envelope { height: 67%; }
+      .letter-preview { padding-top: 17px; }
+      .opened .envelope-wrap { height: 285px; }
+      .opened .letter-preview { transform: translateY(-56%); }
+      .letter-card { border-radius: 13px; }
+      .message { line-height: 2.05; }
+      .four-months { font-size: 12px; padding: 11px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* LOUIS × ASEEL — midnight rose / premium romantic edition */
+    :root {
+      --night: #130d22;
+      --night-2: #211531;
+      --plum: #6f4a78;
+      --rose: #e9b8d1;
+      --rose-bright: #ffd9e9;
+      --lilac: #cdb9f0;
+      --gold: #e9d1a5;
+      --paper: #fffafc;
+      --ink: #443248;
+      --shadow: 0 28px 80px rgba(5, 3, 13, .42);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      color: #fff7fc;
+      background:
+        radial-gradient(ellipse at 14% 10%, rgba(232,157,198,.23), transparent 30%),
+        radial-gradient(ellipse at 90% 18%, rgba(159,129,211,.19), transparent 32%),
+        radial-gradient(ellipse at 52% 92%, rgba(191,126,170,.17), transparent 38%),
+        linear-gradient(135deg, #100b1b 0%, #21152f 46%, #120d20 100%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body::before, body::after {
+      width: 420px; height: 420px; border: 0; border-radius: 50%;
+      pointer-events: none; filter: blur(2px); opacity: .8;
+    }
+    body::before {
+      top: -290px; right: -220px;
+      background: radial-gradient(circle, rgba(230,164,207,.18), rgba(230,164,207,0) 68%);
+      box-shadow: none;
+    }
+    body::after {
+      bottom: -300px; left: -230px;
+      background: radial-gradient(circle, rgba(177,147,226,.18), rgba(177,147,226,0) 68%);
+      box-shadow: none;
+    }
+    .ambient { z-index: 0; }
+    .ambient::before, .ambient::after {
+      content: ""; position: absolute; width: 38vw; height: 38vw; min-width: 230px; min-height: 230px;
+      border-radius: 50%; filter: blur(75px); opacity: .12; animation: glowFloat 18s ease-in-out infinite alternate;
+    }
+    .ambient::before { top: 12%; left: -10%; background: #ec9fc8; }
+    .ambient::after { right: -12%; bottom: 8%; background: #a88be0; animation-delay: -7s; }
+    @keyframes glowFloat { from { transform: translate3d(0,0,0) scale(.9); } to { transform: translate3d(24px,-28px,0) scale(1.15); } }
+    .ambient-heart { color: rgba(255,213,234,.30); filter: drop-shadow(0 0 10px rgba(255,173,218,.24)); }
+    .page {
+      width: min(100% - 28px, 820px); padding: max(34px, env(safe-area-inset-top)) 0 max(42px, env(safe-area-inset-bottom));
+      justify-content: flex-start;
+    }
+    .topline {
+      display: inline-flex; width: fit-content; margin: 0 auto 24px; padding: 8px 17px;
+      border: 1px solid rgba(255,224,241,.18); border-radius: 999px;
+      background: rgba(255,255,255,.055); color: #f7dcec; letter-spacing: 1.3px;
+      font: 800 10px "Cairo", sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .topline::before, .topline::after { width: 17px; background: linear-gradient(90deg, transparent, #eac5db); }
+    .intro { max-width: 680px; margin: 0 auto 23px; text-align: center; }
+    .eyebrow {
+      display: inline-block; margin: 0 0 10px; padding: 5px 14px; border-radius: 999px;
+      color: #f0c6dd; border: 1px solid rgba(232,190,220,.18); background: rgba(223,175,214,.07);
+      font: 700 11px "Cairo", sans-serif; letter-spacing: .2px;
+    }
+    h1 {
+      font-family: "Cairo", sans-serif; font-weight: 900; font-size: clamp(32px, 7.4vw, 55px);
+      line-height: 1.42; color: #fff8fd; letter-spacing: -.6px;
+      text-shadow: 0 7px 34px rgba(233,174,215,.20);
+    }
+    h1 span {
+      color: #f2c4dc;
+      background: linear-gradient(100deg, #ffe0ee, #e6b6ed 55%, #f5d7b5);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { max-width: 500px; margin: 12px auto 0; color: #d9c7dc; font: 500 clamp(12px,3.2vw,14px)/2.05 "Cairo", sans-serif; }
+    .song-card, .unlock-panel {
+      width: min(100%, 590px); margin-left: auto; margin-right: auto;
+      border: 1px solid rgba(247,218,240,.17); border-radius: 25px;
+      background: linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.035));
+      box-shadow: 0 22px 65px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.11);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+    .song-card {
+      position: relative; display: grid; grid-template-columns: 58px minmax(0,1fr); align-items: center;
+      gap: 11px 13px; padding: 16px; margin-bottom: 15px; overflow: hidden;
+    }
+    .song-card::before {
+      content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
+      top: -112px; left: -70px; background: rgba(228,174,222,.15); filter: blur(2px); pointer-events: none;
+    }
+    .song-icon {
+      position: relative; width: 58px; height: 58px; border-radius: 19px; display: grid; place-items: center;
+      color: #2b1b35; font-size: 25px; font-weight: 900;
+      background: linear-gradient(145deg,#ffe0ee,#d8bee9 58%,#f0d1b0);
+      box-shadow: 0 9px 24px rgba(223,174,224,.22), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .song-copy { position: relative; min-width: 0; }
+    .song-copy strong { display: block; color: #fff7fc; font-size: 14px; font-weight: 900; }
+    .song-copy small { display: block; margin-top: 4px; color: #d8c8dc; font-size: 11px; line-height: 1.8; }
+    .song-fallback { display: none !important; }
+    .music-frame {
+      position: relative !important; grid-column: 1 / -1; display: block; width: 100% !important; height: 134px !important;
+      opacity: 1 !important; pointer-events: auto !important; border: 1px solid rgba(255,255,255,.12) !important;
+      border-radius: 16px; overflow: hidden; background: rgba(13,10,21,.75);
+    }
+    .player-caption { grid-column: 1/-1; margin: -3px 2px 0; color: #cdbbd2; font: 500 10px/1.8 "Cairo",sans-serif; text-align: center; }
+    .unlock-panel { margin: 0 auto 20px; padding: 19px 17px 16px; text-align: center; color: #fff2f8; }
+    .unlock-title { margin: 0 0 5px; color: #fff6fc; font: 900 15px "Cairo", sans-serif; }
+    .unlock-copy { max-width: 400px; margin: 0 auto 12px; color: #d9c9dc; font: 500 11px/2 "Cairo", sans-serif; }
+    .shake-counter { display: flex; justify-content: center; gap: 11px; margin: 12px 0 15px; direction: ltr; }
+    .shake-dot { width: 13px; height: 13px; border: 1px solid rgba(248,218,242,.62); border-radius: 50%; background: rgba(255,255,255,.08); transition: .25s; }
+    .shake-dot.done { background: #f4c4e0; border-color: #f4c4e0; transform: scale(1.2); box-shadow: 0 0 17px rgba(241,182,221,.75); }
+    .motion-button, .manual-unlock { border: 0; border-radius: 999px; padding: 12px 22px; font: 800 12px "Cairo",sans-serif; cursor: pointer; transition: transform .2s, filter .2s; }
+    .motion-button {
+      color: #2b1b35; background: linear-gradient(110deg,#ffe0ef,#e2c5f1 58%,#f5dbb9);
+      box-shadow: 0 11px 28px rgba(220,171,224,.24), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .motion-button:disabled { opacity: .72; cursor: default; }
+    .manual-unlock { display: block; margin: 10px auto 0; padding: 7px 13px; color: #efd9e9; background: rgba(255,255,255,.045); border: 1px solid rgba(239,207,228,.22); font-size: 10px; }
+    .motion-button:active, .manual-unlock:active { transform: scale(.97); }
+    .stage { width: min(100%, 590px); perspective: 1300px; }
+    .envelope-wrap { filter: drop-shadow(0 28px 43px rgba(0,0,0,.36)); }
+    .envelope { cursor: pointer; }
+    .env-back { background: linear-gradient(145deg,#f7deec,#d4addb 58%,#a98bc5); }
+    .env-front { background: linear-gradient(145deg,#f2cfe2,#d7a9d8 60%,#b08fc8); }
+    .env-flap { background: linear-gradient(155deg,#fff0f7,#e9c8e4 67%,#c5a5d8); }
+    .letter-preview { background: linear-gradient(160deg,#fffefa,#fff2f8 70%,#f6eafa); box-shadow: 0 5px 28px rgba(70,35,70,.18); }
+    .preview-heart { color: #bc78a6; }
+    .preview-name { font-family: "Amiri", Georgia, serif; color: #704d79; }
+    .seal { background: radial-gradient(circle at 35% 28%, #f0c2dd, #9369a5 77%); box-shadow: 0 5px 19px rgba(98,54,110,.35), inset 0 1px 4px rgba(255,255,255,.45); }
+    .tap-hint { color: #f8e2ef; font: 700 12px "Cairo",sans-serif; }
+    .letter-card, .second-card {
+      border: 1px solid rgba(230,205,226,.9); border-radius: 25px;
+      background: radial-gradient(circle at 100% 0, rgba(228,194,229,.30), transparent 35%),
+                  radial-gradient(circle at 0 100%, rgba(249,219,231,.30), transparent 35%),
+                  linear-gradient(145deg,#fffdfb,#fff6fa 65%,#f7f0fb);
+      box-shadow: 0 30px 85px rgba(0,0,0,.32), 0 2px 0 rgba(255,255,255,.75) inset;
+    }
+    .letter-kicker { color: #a47b9e; font: 800 10px "Cairo",sans-serif; letter-spacing: 1.3px; }
+    .letter-title { font: 700 clamp(27px,6vw,39px)/1.5 "Amiri","Cairo",serif; color: #5e4269; }
+    .letter-title span { color: #b57baa; }
+    .divider { color: #ad7da7; }
+    .message { color: #524253; font: 500 clamp(14px,3.6vw,16px)/2.25 "Cairo",sans-serif; }
+    .four-months { border-color: #ead8e8; background: rgba(242,226,243,.7); color: #8a608d; font: 800 12px "Cairo",sans-serif; }
+    .signature { color: #95668f; font: 700 25px "Amiri",serif; }
+    .signature small { color: #a78da8; font: 500 10px "Cairo",sans-serif; }
+    .next-letter {
+      border: 1px solid rgba(246,219,239,.28); border-radius: 18px;
+      background: linear-gradient(110deg,rgba(227,178,220,.24),rgba(177,158,222,.14));
+      color: #fff4fb; font: 800 13px "Cairo",sans-serif; backdrop-filter: blur(12px);
+    }
+    .replay { color: #f7e2ef; font: 700 11px "Cairo",sans-serif; }
+    .footer { color: rgba(239,216,234,.55); font: 700 9px "Cairo",sans-serif; letter-spacing: 1.5px; }
+    .opened .letter-card { max-height: 2400px; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 22px, 820px); padding-top: max(24px,env(safe-area-inset-top)); }
+      .topline { margin-bottom: 18px; font-size: 9px; }
+      .intro { margin-bottom: 18px; }
+      .song-card { border-radius: 20px; padding: 13px; }
+      .music-frame { height: 126px !important; }
+      .unlock-panel { padding: 16px 12px 14px; border-radius: 20px; }
+      .letter-card, .second-card { border-radius: 19px; }
+      .message { line-height: 2.08; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient::before, .ambient::after { animation: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <main class="page" id="page">
+    <div class="topline">LOUIS ✦ ASEEL · حكاية من القلب</div>
+    <header class="intro">
+      <p class="eyebrow">رسالة اتعملت مخصوص ليكي ♡</p>
+      <h1>وسط كل الحكايات،<br><span>إنتِ أجمل حكاية يا أسيل</span> ♡</h1>
+      <p class="subtitle">كل تفصيلة هنا معمولة عشانك…<br>من أول نغمة، لحد آخر كلمة في قلبي. ✨</p>
+    </header>
+
+    <section class="song-card" aria-label="مشغل الأغنية داخل الموقع">
+      <div class="song-icon" aria-hidden="true">♫</div>
+      <div class="song-copy">
+        <strong>الأغنية اللي اخترتيها 🎧</strong>
+        <small>قلعت وش احترامي — حمو الطيخا</small>
+      </div>
+      <iframe id="musicFrame" class="music-frame"
+        title="مشغل قلعت وش احترامي — حمو الطيخا"
+        src="https://widget.anghami.com/song/1050614382?lang=ar&amp;layout=wide&amp;theme=fulldark&amp;autoplay=1"
+        width="100%" height="134" loading="eager"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="player-caption" id="playerCaption">الأغنية بتشتغل من هنا جوه الموقع — لو المتصفح منع الصوت التلقائي، أول لمسة منك هتعيد محاولة التشغيل.</p>
+    </section>
+
+    <section class="unlock-panel" aria-label="طريقة فتح الرسالة">
+      <p class="unlock-title">جاهزة للمفاجأة يا أسيل؟ 💗</p>
+      <p class="unlock-copy" id="motionText">فعّلي الحركة، وبعدها هزّي موبايلك 3 هزّات خفيفة… والرسالة هتتفتح ليكي.</p>
+      <div class="shake-counter" aria-label="عدد الهزات المطلوبة">
+        <span class="shake-dot" id="shakeDot1"></span>
+        <span class="shake-dot" id="shakeDot2"></span>
+        <span class="shake-dot" id="shakeDot3"></span>
+      </div>
+      <button class="motion-button" id="enableMotion" type="button">ابدئي الحكاية ✨</button>
+      <button class="manual-unlock" id="manualUnlock" type="button">افتحي الرسالة بلمسة بدل الهزّ 💌</button>
+    </section>
+
+    <section class="stage" aria-label="رسالة عيد الميلاد">
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="الظرف مقفول — هزّي الهاتف لفتحه" aria-expanded="false">
+          <div class="env-back"></div>
+          <div class="letter-preview" aria-hidden="true">
+            <div class="preview-heart">♥</div>
+            <div class="preview-to">من لويس… بكل الحب</div>
+            <div class="preview-name">أسيل</div>
+            <div class="preview-line"></div>
+            <div class="preview-copy">جواها كلام قلبي اختاره ليكي</div>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="seal">♥</div>
+          <div class="tap-hint">هزّي الموبايل… أو افتحيها بلمسة ✨</div>
+        </div>
+      </div>
+
+      <article class="letter-card" id="letter" aria-label="الرسالة" aria-hidden="true">
+        <span class="card-corner top" aria-hidden="true"></span>
+        <span class="card-corner bottom" aria-hidden="true"></span>
+        <p class="letter-kicker">TO MY FAVORITE PERSON</p>
+        <h2 class="letter-title">إلى أحلى <span>أسولتي</span> ♡</h2>
+        <div class="divider" aria-hidden="true">✦ ♥ ✦</div>
+        <p class="message">كل سنة وإنتِ طيبة يا أسولتي، يا أجمل حد في عيني. أتمنى سنتك الجديدة تكون شبه قلبك؛ مليانة فرحة وراحة ونجاحات وحاجات حلوة تستاهليها. ❤️
+
+من أول يوم اتعرفنا فيه، ومن اللحظة اللي اعترفنا فيها لبعض بمشاعرنا، وأنا حاسس إن في حاجة حلوة دخلت حياتي وغيّرتها. اليوم ده محفور في قلبي، ومهما أحكي عنه مش هقدر أوصف قد إيه كان مميز بالنسبالي.
+
+الأربع شهور اللي فاتوا من أجمل أيامي. بحب تفاصيلنا الصغيرة، ضحكتك، كلامنا، ووجودك حتى في أبسط اللحظات. بقيتي قريبة من قلبي بطريقة مش محتاجة شرح، وكل يوم بيأكدلي إن وجودك فرق معايا بجد.
+
+نفسي نفضل نختار بعض كل يوم، ونفهم بعض أكتر، ونكبر سوا. ولو قابلتنا أيام صعبة، نعدّيها بإيد بعض وبكلام صريح وقلب متمسك بالخير اللي بينا.
+
+إنتِ مش محتاجة مناسبة عشان تعرفي إنك غالية؛ أنا ممتن ليكي في كل يوم. ربنا يديم ضحكتك، ويحفظ قلبك، ويخليني دايمًا سبب في فرحتك. بحبك يا أسولتي. ❤️</p>
+        <div class="four-months"><span>♡</span> أحلى ٤ شهور… ويا رب العمر كله سوا <span>♡</span></div>
+        <p class="signature">بحبك يا أسيل ♥<small>من قلب اختارك كل يوم</small></p>
+      </article>
+    </section>
+
+    <button class="next-letter" id="nextLetter" type="button">✦ لسه في رسالة تانية ليكي — 12:12 💌</button>
+
+    <section class="second-stage" id="secondStage" aria-hidden="true">
+      <article class="second-card">
+        <span class="card-corner top" aria-hidden="true"></span>
+        <span class="card-corner bottom" aria-hidden="true"></span>
+        <p class="letter-kicker">لحظة صغيرة… ومعنى كبير · 12:12</p>
+        <h2 class="letter-title">رسالة على وقت قلبنا <span>♡</span></h2>
+        <div class="divider" aria-hidden="true">✦ ♥ ✦</div>
+        <p class="message">في يوم 12/12، وعند الساعة 12:12، حبيت أسيبلك كلمة تفضّل معاكي: كل يوم بيعدّي بيخليني أحب وجودك في حياتي وأقدّر تفاصيلك أكتر. ♡
+
+أنا بحب حكايتنا، وبحب إننا بنكتبها مع بعض يوم ورا يوم. نفسي ربنا يرزقنا أيام هادية، وضحك كتير، وذكريات نرجعلها ونبتسم، ونكون دايمًا سند لبعض.
+
+عارف إن أي علاقة فيها اختلافات وأيام مش سهلة، بس اللي بتمناه إننا نفضل نسمع بعض، ونتكلم بصراحة، ونحل أي حاجة بالحب والاحترام. مش لازم نكون مثاليين؛ المهم نكون حقيقيين ونحافظ على اللي بينا.
+
+ربنا يفرّح قلبك، ويحققلك كل اللي بتتمنيه، ويخلّي النور اللي في عينيكي ما يطفيش أبدًا. شكرًا إنك بقيتي جزء من حكايتي، وإن وجودك خلّى تفاصيل كتير أحلى.
+
+I love you, Aseel. ♥</p>
+        <p class="signature">كل يوم وإنتِ أقرب لقلبي ♥<small>12:12 — لحظة مخصوصة ليكي يا أسيل</small></p>
+      </article>
+    </section>
+
+    <button class="replay" id="replay" type="button">↻ اقفلي الرسالة وافتحيها تاني</button>
+    <footer class="footer">NABD QALBEIN · MADE WITH LOVE ♥</footer>
+  </main>
+
+  <script>
+    (() => {
+      const envelope = document.getElementById('envelope');
+      const page = document.getElementById('page');
+      const letter = document.getElementById('letter');
+      const replay = document.getElementById('replay');
+      const nextLetter = document.getElementById('nextLetter');
+      const secondStage = document.getElementById('secondStage');
+      const motionText = document.getElementById('motionText');
+      const enableMotionButton = document.getElementById('enableMotion');
+      const manualUnlockButton = document.getElementById('manualUnlock');
+      const musicFrame = document.getElementById('musicFrame');
+      const ambient = document.getElementById('ambient');
+      let isOpen = false;
+
+      // قلوب هادية في الخلفية
+      const backgroundHearts = ['♡', '♥', '❤'];
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'ambient-heart';
+        heart.textContent = backgroundHearts[i % backgroundHearts.length];
+        heart.style.left = (Math.random() * 100) + '%';
+        heart.style.setProperty('--size', (12 + Math.random() * 15) + 'px');
+        heart.style.setProperty('--duration', (10 + Math.random() * 12) + 's');
+        heart.style.setProperty('--delay', (-Math.random() * 18) + 's');
+        heart.style.setProperty('--sway', (Math.random() * 100 - 50) + 'px');
+        ambient.appendChild(heart);
+      }
+
+      function sprinkle(x, y, count = 9) {
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('i');
+          dot.className = 'spark';
+          dot.style.left = x + 'px';
+          dot.style.top = y + 'px';
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 18 + Math.random() * 55;
+          dot.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+          dot.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+          document.body.appendChild(dot);
+          dot.addEventListener('animationend', () => dot.remove(), { once: true });
+        }
+      }
+
+      function heartsBurst() {
+        const symbols = ['♥', '♡', '💗', '✦'];
+        for (let i = 0; i < 27; i++) {
+          const item = document.createElement('span');
+          item.className = 'confetti-heart';
+          item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          item.style.left = (Math.random() * 100) + 'vw';
+          item.style.fontSize = (13 + Math.random() * 17) + 'px';
+          item.style.color = ['#f3a9bf', '#f8d9df', '#e7c28c', '#d783a3'][i % 4];
+          item.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+          item.style.animationDelay = (Math.random() * .7) + 's';
+          document.body.appendChild(item);
+          item.addEventListener('animationend', () => item.remove(), { once: true });
+        }
+      }
+
+      function openLetter() {
+        if (isOpen) return;
+        isOpen = true;
+        page.classList.add('opened');
+        envelope.setAttribute('aria-expanded', 'true');
+        envelope.setAttribute('aria-label', 'الرسالة مفتوحة');
+        enableMotionButton.disabled = true;
+        enableMotionButton.textContent = 'المفاجأة اتفتحت ♥';
+        letter.setAttribute('aria-hidden', 'false');
+        nextLetter.classList.add('show');
+        heartsBurst();
+        window.setTimeout(() => {
+          letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 620);
+      }
+
+      function closeLetter() {
+        isOpen = false;
+        page.classList.remove('opened');
+        envelope.setAttribute('aria-expanded', 'false');
+        envelope.setAttribute('aria-label', 'هزّي الهاتف لفتح الرسالة');
+        enableMotionButton.disabled = false;
+        enableMotionButton.textContent = 'ابدئي الحكاية ✨';
+        shakeCount = 0;
+        updateShakeProgress();
+        motionText.textContent = 'هزّي موبايلك 3 هزّات خفيفة عشان الظرف يتفتح.';
+        letter.setAttribute('aria-hidden', 'true');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      envelope.addEventListener('click', () => {
+        if (isOpen) return;
+        motionText.textContent = 'الظرف مستني 3 هزّات خفيفة… أو افتحيه بلمسة. 💗';
+      });
+      envelope.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          manualUnlockButton.click();
+        }
+      });
+      replay.addEventListener('click', closeLetter);
+      nextLetter.addEventListener('click', () => {
+        secondStage.classList.add('show');
+        secondStage.setAttribute('aria-hidden', 'false');
+        heartsBurst();
+        window.setTimeout(() => secondStage.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+      });
+
+      // مشغل أنغامي ظاهر داخل الصفحة؛ نحاول التشغيل عند التحميل ثم نعيد المحاولة بعد أول لمسة.
+      let musicGestureStarted = false;
+      function startMusicFromGesture() {
+        if (!musicFrame || musicGestureStarted) return;
+        musicGestureStarted = true;
+        musicFrame.src = 'https://widget.anghami.com/song/1050614382?lang=ar&layout=wide&theme=fulldark&autoplay=1';
+        const caption = document.getElementById('playerCaption');
+        if (caption) caption.textContent = 'تم تفعيل محاولة التشغيل من داخل الموقع. لو لسه ساكتة، اضغطي تشغيل في المشغل اللي فوق.';
+      }
+      window.addEventListener('pointerdown', startMusicFromGesture, { once: true, capture: true, passive: true });
+
+      let shakeCount = 0;
+      let lastShakeAt = 0;
+      let motionListening = false;
+      let motionWasDenied = false;
+
+      function updateShakeProgress() {
+        [1, 2, 3].forEach((number) => {
+          const dot = document.getElementById('shakeDot' + number);
+          if (dot) dot.classList.toggle('done', number <= shakeCount);
+        });
+        if (shakeCount > 0 && shakeCount < 3) {
+          motionText.textContent = 'برافو! فاضل ' + (3 - shakeCount) + ' هزّة بس 💗';
+        }
+      }
+
+      function onDeviceMotion(event) {
+        if (isOpen) return;
+        const acceleration = event.acceleration;
+        const includingGravity = event.accelerationIncludingGravity;
+        let force = 0;
+
+        if (acceleration && (acceleration.x !== null || acceleration.y !== null || acceleration.z !== null)) {
+          const x = acceleration.x || 0;
+          const y = acceleration.y || 0;
+          const z = acceleration.z || 0;
+          force = Math.sqrt(x * x + y * y + z * z);
+        } else if (includingGravity) {
+          const x = includingGravity.x || 0;
+          const y = includingGravity.y || 0;
+          const z = includingGravity.z || 0;
+          const magnitude = Math.sqrt(x * x + y * y + z * z);
+          force = Math.abs(magnitude - 9.8);
+        }
+
+        const now = Date.now();
+        if (force > 8.5 && now - lastShakeAt > 520) {
+          lastShakeAt = now;
+          shakeCount = Math.min(3, shakeCount + 1);
+          updateShakeProgress();
+          sprinkle(window.innerWidth / 2, 135, 5);
+          if (shakeCount >= 3) {
+            motionText.textContent = 'فتحتيها! دي لحظتك الحلوة يا أسيل… 💖';
+            openLetter();
+          }
+        }
+      }
+
+      async function activateMotion() {
+        startMusicFromGesture();
+
+        if (typeof DeviceMotionEvent === 'undefined') {
+          motionText.textContent = 'الموبايل أو المتصفح مش بيدعم حساس الحركة هنا. استخدمي زر الفتح باللمس.';
+          enableMotionButton.textContent = 'حساس الحركة غير متاح';
+          return;
+        }
+
+        try {
+          if (typeof DeviceMotionEvent.requestPermission === 'function') {
+            const permission = await DeviceMotionEvent.requestPermission();
+            if (permission !== 'granted') {
+              motionWasDenied = true;
+              motionText.textContent = 'محتاجين إذن حساس الحركة عشان الهزّة تشتغل. تقدري تفتحيها باللمس بدلًا من كده.';
+              enableMotionButton.textContent = 'إعادة طلب الإذن';
+              return;
+            }
+          }
+
+          if (!motionListening) {
+            window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
+            motionListening = true;
+          }
+          motionText.textContent = 'تمام! هزّي الموبايل 3 هزّات خفيفة عشان الرسالة تتفتح. ✨';
+          enableMotionButton.textContent = 'الحركة اتفعّلت ✓';
+        } catch (error) {
+          motionWasDenied = true;
+          motionText.textContent = 'مش قادرين نفعّل حساس الحركة. افتحي الرسالة بزر اللمس الموجود تحت.';
+          enableMotionButton.textContent = 'جرّبي تاني';
+        }
+      }
+
+      enableMotionButton.addEventListener('click', activateMotion);
+      manualUnlockButton.addEventListener('click', () => {
+        startMusicFromGesture();
+        motionText.textContent = 'وصلتي لرسالتك يا أسيل… ❤️';
+        openLetter();
+      });
+
+
+
+      // تأثير قلوب ولمعات عند كل لمسة على الشاشة
+      document.addEventListener('pointerdown', (event) => {
+        const x = event.clientX;
+        const y = event.clientY;
+        sprinkle(x, y, 6);
+        const heart = document.createElement('span');
+        heart.className = 'touch-heart';
+        heart.textContent = Math.random() > .5 ? '♥' : '♡';
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.fontSize = (17 + Math.random() * 10) + 'px';
+        heart.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px');
+        heart.style.setProperty('--rot', (Math.random() * 45 - 22) + 'deg');
+        document.body.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
